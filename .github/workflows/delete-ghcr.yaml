@@ -20,4 +20,4 @@ jobs:
           keep-n-tagged: 3
           exclude-tags: latest
           delete-untagged: true
-          dry-run: true
+          dry-run: false
