@@ -3,13 +3,14 @@
 [![Build](https://github.com/LucAce/cloudflare-ddns/actions/workflows/publish-ghcr.yaml/badge.svg?branch=main)](https://github.com/LucAce/cloudflare-ddns/actions/workflows/publish-ghcr.yaml)
 [![License: MIT](https://cdn.prod.website-files.com/5e0f1144930a8bc8aace526c/65dd9eb5aaca434fac4f1c34_License-MIT-blue.svg)](/LICENSE)
 
-A Simple Python based application that updates a Cloudflare DNS A record entry with
+A simple Python based application that updates a Cloudflare DNS A record entry with
 a host's public IPv4 address.
 
-The application polls Cloudflare's `cdn-cgi/trace` data every 15 minutes to
-determine the host's public IPv4 address.  On start up and on a change of the
-hosts IPv4 address, the application will update Cloudflare DNS A record for
-the provided domain.
+The application polls Cloudflare's `cdn-cgi/trace` data every 15 minutes
+(configurable via `UPDATE_RATE`) to determine the host's public IPv4 address.
+If Cloudflare's trace endpoint is unavailable, [ipify](https://www.ipify.org)
+is used as a fallback. On startup and whenever the host's IPv4 address changes,
+the application updates the Cloudflare DNS A record for the provided domain.
 
 ## Deploy with Docker Compose
 
@@ -18,7 +19,7 @@ Pre-built images are available via the GitHub Container Repository:
 
 ### Configuring the Docker Image
 
-Copy and modify the `docker-compose.yml` file, setting the following environment variables:
+Copy and modify the `compose.yml` file, setting the following environment variables:
 
 | Variable           | Type    | Required | Default | Description                        |
 |:------------------ |:------- |:--------:|:-------:|:---------------------------------- |
@@ -31,7 +32,7 @@ Copy and modify the `docker-compose.yml` file, setting the following environment
 
 > [!IMPORTANT]
 > "{{ CLOUDFLARE_API_KEY }}", "{{ CLOUDFLARE_ZONE_ID }}", and "{{ DOMAIN NAME }}" in the
-> `docker-compose.yml` file example are placeholders and must be replaced with actual values.
+> `compose.yml` file example are placeholders and must be replaced with actual values.
 
 ```yaml
 services:
@@ -53,7 +54,7 @@ services:
 
 ### Running the Docker Image
 
-From the directory containing docker-compose.yml, start the container:
+From the directory containing `compose.yml`, start the container:
 
 ```bash
 docker compose up -d
@@ -66,7 +67,7 @@ entry for a domain.
 
 ### Cloudflare API Key
 
-A Cloudflare API Key with DNS editing permissions is required.  The API key
+A Cloudflare API Key with DNS editing permissions is required. The API key
 should only include the specific zone (doman name) that will be updated.
 Instructions on how to create an API Key can be found on Cloudflare's
 developer documentation site:
@@ -76,9 +77,9 @@ https://developers.cloudflare.com/fundamentals/api/get-started/create-token/
 ### Cloudflare Zone ID
 
 A Cloudflare Zone ID is a unique identifier Cloudflare assigns to each domain
-(called a zone) in your Cloudflare account.  The Zone ID for the domain name
+(called a zone) in your Cloudflare account. The Zone ID for the domain name
 record that will be updated is required and can be found in the Cloudflare
-web interface.  Instructions on how to determine what the Zone ID is for
+web interface. Instructions on how to determine what the Zone ID is for
 a domain can be found on Cloudflare's developer documentation site:
 
 https://developers.cloudflare.com/fundamentals/concepts/accounts-and-zones/ \
