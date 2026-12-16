@@ -5,15 +5,19 @@ on:
   schedule:
     - cron: '0 4 2 * *'
 
+permissions:
+  packages: write
+
 jobs:
   delete-packages:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
-
       - name: Delete Out of Date Packages
-        uses: actions/delete-package-versions@v5
+        uses: dataaxiom/ghcr-cleanup-action@v1
         with:
-          package-name: 'cloudflare-ddns'
-          package-type: 'container'
-          min-versions-to-keep: 3
+          token: ${{ secrets.GITHUB_TOKEN }}
+          package: cloudflare-ddns
+          keep-n-tagged: 3
+          exclude-tags: latest
+          delete-untagged: true
+          dry-run: true
